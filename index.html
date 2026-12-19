@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifa & Salith | Wedding Invitation</title>
+<meta name="claude:search" content="A royal Mughal-style digital wedding invitation for a mobile phone. Guests tap to open a carved maroon and gold palace gate, the names appear over a sunset courtyard, then they scroll through the invitation card, a scratch-to-reveal heart, a countdown, an event timeline, the Nikah venue and an RSVP form. Maroon velvet, antique gold and cream, like a luxury Indian Muslim wedding card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/gate.webp">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+:root{color-scheme:light;--m:#5e0f1f;--m2:#7d1c2e;--m3:#3a0812;--g:#b8893b;--g2:#dcb56a;--g3:#7c5a1c;--c:#f7eee0;--c2:#efe2cb;--ink:#3e2518;--soft:#6e4f3a;
+--script:'Great Vibes',cursive;--caps:'Cinzel',serif;--serif:'EB Garamond',Georgia,serif;--ar:'Amiri',serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#2a0710;color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body.locked{overflow:hidden}
+.app{position:relative;max-width:480px;margin:0 auto;background:var(--c);box-shadow:0 0 80px rgba(0,0,0,.5);overflow:clip}
+.paper{position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--c) url(assets/texture.webp) center/cover;opacity:.9;z-index:0}
+section,footer{position:relative;z-index:1}
+.eyebrow{font:600 12.5px/1 var(--caps);letter-spacing:.26em;color:var(--g3);text-transform:uppercase;text-align:center;margin:0 0 10px}
+.title{font:400 50px/1.1 var(--script);color:var(--m);text-align:center;margin:0;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.sub{font-style:italic;color:var(--soft);text-align:center;margin:8px 0 0;font-size:18px;line-height:1.5}
+.orn{display:block;width:150px;height:18px;margin:12px auto 4px;color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;font:600 12px/1 var(--caps);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--g);background:rgba(255,250,240,.75);color:var(--m)}
+.btn.solid{background:linear-gradient(180deg,#7d1c2e,#5e0f1f);color:#f6e3bd;border-color:#9b6a2a;box-shadow:0 8px 22px rgba(94,15,31,.3)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.ic{width:18px;height:18px;fill:currentColor;flex:none}
+.divider{position:relative;z-index:1;display:block;width:220px;height:46px;margin:0 auto;color:var(--g)}
+.garland{position:relative;z-index:2;display:block;width:94%;height:auto;margin:0 auto -30px;transform-origin:50% 0;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(58,8,18,.18))}
+@keyframes sway{50%{transform:rotate(.6deg) translateY(2px)}}
+.tint{background:linear-gradient(rgba(247,238,224,0),rgba(236,214,196,.55) 18%,rgba(236,214,196,.55) 82%,rgba(247,238,224,0))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div class="paper" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<style>
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+</style>
+
+<div class="app">
+
+<!-- Gate + name reveal -->
+<style>
+#hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:#3a0812}
+#hero .fadeout{position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:22%;background:linear-gradient(rgba(247,238,224,0),rgba(247,238,224,.85) 70%,var(--c));opacity:0;transition:opacity 1.6s ease .6s;pointer-events:none}
+#hero.open .fadeout{opacity:1}
+#hero img,#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gateVid{opacity:0;transition:opacity .25s linear}
+#court{opacity:0;transition:opacity .9s ease}
+#hero.playing #gateImg{visibility:hidden;transition:visibility 0s .3s}
+#hero.open #court{opacity:1;animation:drift 26s ease-in-out 2.4s infinite alternate;transform-origin:50% 70%}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+#hero.playing #gateVid{opacity:1}
+#hero.open #court{opacity:1}
+#tap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:13%;border:0;background:none;cursor:pointer;transition:opacity .5s}
+#tap::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,rgba(30,5,10,.7));pointer-events:none}
+#tap .nm{position:relative;font:400 44px/1 var(--script);color:#ffe3a6;text-shadow:0 0 18px rgba(255,200,110,.75),0 2px 10px rgba(40,6,12,.9);margin-bottom:14px}
+#tap .go{position:relative;font:600 18px/1 var(--caps);letter-spacing:.48em;padding-left:.48em;color:#ffe6ae;text-shadow:0 0 10px rgba(255,205,120,.95),0 0 26px rgba(255,180,80,.55),0 2px 6px rgba(30,5,10,.95);animation:breathe 2.6s ease-in-out infinite}
+#tap .hand{position:relative;margin-top:14px;font:italic 16px var(--serif);color:#f8e2b6;letter-spacing:.06em;text-shadow:0 1px 6px #1e050a;opacity:.9}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+@keyframes breathe{50%{color:#fff6dc;text-shadow:0 0 16px rgba(255,220,150,1),0 0 40px rgba(255,190,90,.8),0 2px 6px rgba(30,5,10,.95)}}
+#hero.playing #tap,#hero.open #tap{opacity:0;pointer-events:none}
+.htext{position:absolute;left:6%;right:6%;top:11%;bottom:39%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--m);pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}
+/* each line starts below the palace roofline (masked out) and rises up into the sky */
+.htext>*{opacity:0;transform:translateY(45svh);transition:opacity .8s ease,transform 2.3s cubic-bezier(.16,.84,.24,1)}
+#hero.names .htext>*{opacity:1;transform:none}
+.htext::before{content:"";position:absolute;inset:-12% -18%;background:radial-gradient(closest-side,rgba(255,244,225,.62),rgba(255,244,225,0));z-index:-1;opacity:0;transition:opacity 2s}
+#hero.names .htext::before{opacity:1}
+.bism{font:400 21px/1.6 var(--ar);color:var(--g3);direction:rtl}
+.hline{font:600 10px/2 var(--caps);letter-spacing:.16em;color:#5e1d17;margin-top:6px}
+.wed{font:600 21px/1 var(--caps);letter-spacing:.4em;margin-top:14px;padding-left:.4em}
+.of{font:600 10px/1 var(--caps);letter-spacing:.3em;margin:10px 0 2px;display:flex;align-items:center;justify-content:center;gap:12px}
+.of::before,.of::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--g3))}
+.of::after{transform:scaleX(-1)}
+.names{white-space:nowrap;font:400 46px/1.15 var(--script);color:var(--m);text-shadow:0 2px 18px rgba(255,240,215,.8);margin-top:4px}
+.names .amp{font-size:.62em;color:var(--g3);margin:0 .12em}
+.horn{display:block;width:130px;height:16px;margin:8px auto 0;color:var(--g3)}
+.hdate{display:inline-block;margin-top:14px;padding:9px 22px;border:1px solid var(--g);border-radius:40px;font:600 17px/1 var(--caps);letter-spacing:.22em;color:var(--m);background:rgba(255,247,232,.6)}
+.htext .d1{transition-delay:0s}.htext .d2{transition-delay:.18s}.htext .d3{transition-delay:.36s}.htext .d4{transition-delay:.56s}.htext .d5{transition-delay:.8s}.htext .d6{transition-delay:1s}
+#down{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:none;cursor:pointer;opacity:0;transition:opacity 1.2s ease 3s;pointer-events:none;z-index:2;padding:8px 16px}
+#hero.open #down{opacity:1;pointer-events:auto}
+#down span{font:600 10px/1 var(--caps);letter-spacing:.45em;padding-left:.45em;color:var(--m)}
+#down i{position:relative;width:1px;height:44px;background:linear-gradient(rgba(184,137,59,.15),rgba(184,137,59,.85));overflow:hidden}
+#down i::after{content:"";position:absolute;left:-2px;top:-10px;width:5px;height:10px;border-radius:3px;background:var(--m);animation:drop 2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes drop{to{top:100%}}
+</style>
+<section id="hero" aria-label="Invitation cover">
+  <img id="gateImg" src="assets/gate.webp" alt="Closed royal maroon and gold palace doors">
+  <video id="gateVid" src="assets/gate.mp4" muted playsinline preload="auto" poster="assets/gate.webp"></video>
+  <img id="court" src="assets/court.webp" alt="Sunset palace courtyard seen through a carved arch" loading="eager">
+  <button id="tap" type="button" aria-label="Tap to open the invitation"><span class="go">TAP TO OPEN</span><span class="hand">the palace doors await you</span></button>
+  <div class="htext">
+    <div class="bism d1">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="hline d2">Together with our families<br>we invite you to celebrate our</div>
+    <div class="wed d3">WEDDING</div>
+    <div class="of d3">OF</div>
+    <div class="names d4">Shifa <span class="amp">&amp;</span> Salith</div>
+    <svg class="horn d5" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
+  </div>
+  <div class="fadeout"></div>
+  <button id="down" type="button" aria-label="Scroll to the invitation"><span>Scroll</span><i></i></button>
+</section>
+
+<!-- Invitation card -->
+<style>
+#invite{padding:40px 18px 34px}
+.card{position:relative;background:linear-gradient(180deg,#fffaf1,#f8eedd);border-radius:6px;box-shadow:0 18px 50px rgba(94,15,31,.18),0 0 0 1px rgba(184,137,59,.45);padding:0 0 34px;overflow:hidden;text-align:center}
+.card::after{content:"";position:absolute;inset:12px;border:1px solid rgba(184,137,59,.55);border-radius:3px;pointer-events:none}
+.card .band{display:block;width:100%;height:auto;margin-bottom:6px}
+.card .inner{padding:4px 30px 0;position:relative;z-index:1}
+.bism2{font:400 28px/1.7 var(--ar);color:var(--m);direction:rtl}
+.trans{font:italic 15px/1.4 var(--serif);color:var(--soft);margin:0 0 18px}
+.smallcaps{font:600 12px/1.95 var(--caps);letter-spacing:.16em;color:var(--g3)}
+.lead{font:italic 21px/1.45 var(--serif);color:var(--ink);margin:10px 0 18px}
+.pname{font:400 54px/1.1 var(--script);color:var(--m);margin:6px 0 0}
+.parent{font:500 12.5px/1.85 var(--caps);letter-spacing:.08em;color:var(--soft);margin:2px 0 0}
+.sealbox{position:relative;width:96px;height:98px;margin:22px auto 16px}
+.sealbox img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(58,8,18,.35))}
+.sealbox span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font:700 22px/1 'Aref Ruqaa',serif;color:#f3d48f;direction:rtl;text-shadow:0 1px 1px #3a0812;padding-bottom:2px}
+.place{margin-top:26px;font:600 13px/1 var(--caps);letter-spacing:.24em;color:var(--m)}
+.await{font:italic 18px var(--serif);color:var(--soft);margin-top:12px}
+.await b{color:var(--m2);font-style:normal}
+.shower{display:flex;justify-content:center;margin-top:-23px;position:relative;z-index:2}
+</style>
+<section id="invite">
+  <div class="card reveal">
+    <img class="band" src="assets/band.webp" alt="" decoding="async">
+    <div class="inner">
+      <div class="bism2">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <p class="trans">In the name of Allah, the Most Gracious, the Most Merciful</p>
+      <div class="smallcaps">With the blessings of Allah<br>&amp; our families</div>
+      <p class="lead">we joyfully invite you to the Nikah of</p>
+      <h2 class="pname">Shifa</h2>
+      <p class="parent">Daughter of<br>K U Ashraf &amp; Shamshad</p>
+      <div class="sealbox"><img src="assets/seal.webp" alt="" loading="lazy" decoding="async"><span>ش ✦ س</span></div>
+      <h2 class="pname">Salith</h2>
+      <p class="parent">Son of<br>Ashraf &amp; Suleika</p>
+      <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
+      <div class="place">SHIMOGA · PULIKKAL</div>
+      <div class="await">The date awaits you below <b>♥</b></div>
+    </div>
+  </div>
+  <div class="shower"><button class="btn solid" id="showerBtn" type="button"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg>Shower Duas</button></div>
+</section>
+
+<svg class="divider" viewBox="0 0 220 46" aria-hidden="true"><path d="M0 30H78M142 30H220" stroke="currentColor" stroke-width=".8"/><path d="M84 30c6 0 8-5 12-9 3-3 7-4 9-9 1-3 3-5 5-7 2 2 4 4 5 7 2 5 6 6 9 9 4 4 6 9 12 9" fill="none" stroke="currentColor" stroke-width="1"/><path d="M113 15a5 5 0 1 0 0 8 4 4 0 1 1 0-8z" fill="currentColor"/><circle cx="110" cy="38" r="2.2" fill="currentColor"/><circle cx="70" cy="30" r="1.8" fill="currentColor"/><circle cx="150" cy="30" r="1.8" fill="currentColor"/></svg>
+<!-- Scratch heart -->
+<style>
+#scratch{padding:22px 18px 40px;text-align:center}
+.stage{-webkit-user-select:none;user-select:none;position:relative;width:min(272px,72vw);aspect-ratio:887/843;margin:22px auto 6px}
+.stage .under{position:absolute;left:3.5%;top:4%;width:93%;height:auto}
+.dateTxt{position:absolute;left:3.5%;top:4%;width:93%;aspect-ratio:832/787;display:grid;place-content:center;padding-top:15%;padding-bottom:19%;color:var(--m);text-align:center}
+.dateTxt .k{font:600 9px/1 var(--caps);letter-spacing:.28em;color:var(--g3)}
+.dateTxt .day{font:600 34px/1 var(--caps);margin-top:5px}
+.dateTxt .mon{font:400 25px/1 var(--script);margin-top:1px}
+.dateTxt .yr{font:600 11px/1 var(--caps);letter-spacing:.35em;margin-top:4px;padding-left:.35em}
+.dateTxt .tm{font:italic 12px/1.3 var(--serif);color:var(--soft);margin-top:4px}
+#scr{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1s}
+#scr.done{opacity:0;pointer-events:none}
+.hint{font:italic 17px var(--serif);color:var(--soft);margin:10px 0 6px}
+.linkbtn{border:0;background:none;font:500 11px/1 var(--caps);letter-spacing:.26em;color:var(--g3);border-bottom:1px solid var(--g);padding:10px 2px 6px;cursor:pointer}
+.after{display:none}
+#scratch.revealed .after{display:block;animation:fade .9s ease both}
+#scratch.revealed .before{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+</style>
+<section id="scratch">
+  <div class="reveal">
+    <p class="eyebrow">A little secret</p>
+    <h2 class="title" id="scrTitle">Scratch to Reveal</h2>
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
+  </div>
+  <div class="stage reveal">
+    <img class="under" src="assets/heartcard.webp" alt="" decoding="async">
+    <div class="dateTxt" aria-live="polite">
+      <div class="k">✦ Nikah ✦</div>
+      <div class="day">03</div>
+      <div class="mon">January</div>
+      <div class="yr">2027</div>
+      <div class="tm">Sunday · 11:00 AM</div>
+    </div>
+    <canvas id="scr" aria-label="Scratch the gold heart to reveal the wedding date" role="img"></canvas>
+  </div>
+  <div class="before">
+    <p class="hint">Gently scratch the heart with your finger</p>
+    <button class="linkbtn" id="revealBtn" type="button">Reveal without scratching</button>
+  </div>
+  <div class="after">
+    <p class="hint">We can't wait to celebrate with you</p>
+    <a class="btn" id="calBtn" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-50-58a6,6,0,0,1-6,6H134v18a6,6,0,0,1-12,0V158H104a6,6,0,0,1,0-12h18V128a6,6,0,0,1,12,0v18h18A6,6,0,0,1,158,152Z"/></svg>Add to Calendar</a>
+  </div>
+</section>
+
+<!-- Countdown -->
+<style>
+#count{padding:50px 18px 54px;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto 0;max-width:380px}
+.tile{background:linear-gradient(180deg,#fffaf1,#f4e6cd);border:1px solid rgba(184,137,59,.6);border-radius:10px 10px 4px 4px;padding:14px 4px 10px;box-shadow:0 8px 20px rgba(94,15,31,.1);position:relative}
+.tile::before{content:"";position:absolute;inset:4px;border:1px solid rgba(184,137,59,.25);border-radius:7px 7px 2px 2px}
+.tile b{display:block;font:600 30px/1 var(--caps);color:var(--m)}
+.tile span{display:block;font:500 9.5px/1 var(--caps);letter-spacing:.2em;color:var(--g3);margin-top:8px}
+.cdnote{font:italic 18px var(--serif);color:var(--soft);margin:18px 0 0}
+</style>
+<section id="count" class="tint">
+  <div class="reveal">
+    <p class="eyebrow">In sha Allah</p>
+    <h2 class="title">Counting the Days</h2>
+    <p class="sub">Every moment brings us closer to forever</p>
+    <div class="tiles" id="tiles">
+      <div class="tile"><b id="cd-d">00</b><span>Days</span></div>
+      <div class="tile"><b id="cd-h">00</b><span>Hours</span></div>
+      <div class="tile"><b id="cd-m">00</b><span>Minutes</span></div>
+      <div class="tile"><b id="cd-s">00</b><span>Seconds</span></div>
+    </div>
+    <p class="cdnote" id="cdnote" hidden>The celebrations have begun, Alhamdulillah</p>
+  </div>
+</section>
+
+<img class="garland" src="assets/garland.webp" alt="" loading="lazy">
+<!-- Celebrations: heart path -->
+<style>
+#events{padding:22px 0 20px}
+#events .head{padding:0 18px;text-align:center}
+.path{position:relative;margin-top:0;padding:10px 0 40px}
+#pathSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.path .heart{position:absolute;left:0;top:0;width:46px;height:52px;margin:-30px 0 0 -23px;z-index:3;filter:drop-shadow(0 6px 9px rgba(58,8,18,.4));will-change:translate,rotate,scale;transform-origin:23px 30px}
+.path .heart.beat{animation:beat .6s ease}
+@keyframes beat{30%{scale:1.22}60%{scale:.96}}
+.ev .txt{opacity:0;transform:translateX(-18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.ev.r .txt{transform:translateX(18px)}
+.ev.on .txt{opacity:1;transform:none}
+.ev{position:relative;display:flex;align-items:center;padding:78px 18px}
+.ev .txt{width:62%;position:relative;z-index:2}
+.ev.r{justify-content:flex-end}
+.ev.r .txt{text-align:right}
+.ev .ico{width:38px;height:38px;fill:var(--g);display:block;margin-bottom:8px}
+.ev.r .ico{margin-left:auto}
+.ev h3{font:400 44px/1.1 var(--script);color:var(--m);margin:2px 0 4px}
+.ev .when{font:600 13px/1.7 var(--caps);letter-spacing:.14em;color:var(--m2)}
+.ev .tm{font:17px/1.4 var(--serif);color:var(--ink);margin:4px 0 2px}
+.ev .ven{font:italic 17px/1.35 var(--serif);color:var(--soft);margin:0 0 8px}
+.ev .more{border:0;background:none;padding:10px 0;font:500 11px/1 var(--caps);letter-spacing:.24em;color:var(--g3);border-bottom:1px solid var(--g);cursor:pointer}
+.node{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#b8893b 32%,#fff7e8 36%,#fff7e8 56%,#b8893b 60%);box-shadow:0 0 0 4px rgba(184,137,59,.14);z-index:2;transition:box-shadow .6s,background .6s}
+.node.lit{background:radial-gradient(circle,#6e1426 32%,#fff7e8 36%,#fff7e8 56%,#b8893b 60%);box-shadow:0 0 0 6px rgba(184,137,59,.22),0 0 18px rgba(184,137,59,.7)}
+</style>
+<section id="events">
+  <div class="head reveal">
+    <p class="eyebrow">Wedding festivities</p>
+    <h2 class="title">The Celebrations</h2>
+    <p class="sub">Join us from Shimoga to Pulikkal</p>
+  </div>
+  <div class="path" id="path">
+    <svg id="pathSvg" aria-hidden="true">
+      <path id="pBase" fill="none" stroke="#c9a463" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+      <path id="pLit" fill="none" stroke="#6e1426" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <svg class="heart" id="pHeart" viewBox="0 0 46 52" aria-hidden="true">
+      <defs><radialGradient id="hg" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#a52a42"/><stop offset=".5" stop-color="#6e1426"/><stop offset="1" stop-color="#3c0813"/></radialGradient>
+      <linearGradient id="hgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc9c"/><stop offset=".5" stop-color="#b8893b"/><stop offset="1" stop-color="#e6c47a"/></linearGradient></defs>
+      <circle cx="23" cy="4.5" r="3.2" fill="none" stroke="url(#hgold)" stroke-width="1.8"/>
+      <path d="M23 49C10 39.5 3.5 31.5 3.5 22.5c0-6.5 5-11 11-11 3.7 0 6.6 1.8 8.5 4.8 1.9-3 4.8-4.8 8.5-4.8 6 0 11 4.5 11 11 0 9-6.5 17-19.5 26.5z" fill="url(#hg)" stroke="url(#hgold)" stroke-width="1.6"/>
+      <path d="M11 19c1.5-3 4.5-4 7-3" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <circle cx="23" cy="9.5" r="1.4" fill="url(#hgold)"/>
+    </svg>
+    <div id="evList"></div>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 220 46" aria-hidden="true"><path d="M0 30H78M142 30H220" stroke="currentColor" stroke-width=".8"/><path d="M84 30c6 0 8-5 12-9 3-3 7-4 9-9 1-3 3-5 5-7 2 2 4 4 5 7 2 5 6 6 9 9 4 4 6 9 12 9" fill="none" stroke="currentColor" stroke-width="1"/><path d="M113 15a5 5 0 1 0 0 8 4 4 0 1 1 0-8z" fill="currentColor"/><circle cx="110" cy="38" r="2.2" fill="currentColor"/><circle cx="70" cy="30" r="1.8" fill="currentColor"/><circle cx="150" cy="30" r="1.8" fill="currentColor"/></svg>
+<!-- Nikah ceremony -->
+<style>
+#nikah{padding:22px 0 34px;text-align:center}
+#nikah .head{padding:0 22px}
+#nikah .head p.sub{max-width:360px;margin:8px auto 0}
+.arch{position:relative;width:100%;aspect-ratio:1080/1920;margin-top:10px;background:url(assets/archcard.webp) center/cover;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+.arch .on{position:absolute;left:26%;right:26%;top:27%;bottom:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--m)}
+.arch .sealbox{width:62px;height:64px;margin:0 0 10px}
+.arch .sealbox span{font-size:15px}
+.arch .k{font:500 9.5px/1.6 var(--caps);letter-spacing:.26em;color:var(--g3)}
+.arch .nm{font:400 36px/1.15 var(--script);margin:6px 0 2px}
+.arch .dt{font:600 15px/1 var(--caps);letter-spacing:.18em;margin-top:6px}
+.arch .dy{font:italic 15px var(--serif);color:var(--soft);margin-top:4px}
+.arch .vn{font:400 26px/1.1 var(--script);margin-top:12px}
+.arch .ct{font:500 9.5px/1.6 var(--caps);letter-spacing:.2em;color:var(--g3)}
+.venue{padding:24px 18px 0}
+.venue .k{font:500 12px/1 var(--caps);letter-spacing:.3em;color:var(--g3)}
+.venue h3{font:400 46px/1.1 var(--script);color:var(--m);margin:8px 0 2px}
+.venue p{margin:0;color:var(--soft);font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+</style>
+<section id="nikah">
+  <div class="head reveal">
+    <p class="eyebrow">The sacred bond</p>
+    <h2 class="title">The Nikah</h2>
+    <p class="sub">With the blessings of Allah and the love of our families, two hearts become one. Join us as we begin this journey together.</p>
+  </div>
+  <div class="arch reveal" role="img" aria-label="Nikah card in a carved palace arch">
+    <div class="on">
+      <div class="sealbox"><img src="assets/seal.webp" alt="" loading="lazy" decoding="async"><span>ش ✦ س</span></div>
+      <div class="k">The Nikah of</div>
+      <div class="nm">Shifa &amp; Salith</div>
+      <svg class="orn" viewBox="0 0 150 18" style="width:96px;margin:2px auto" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/></svg>
+      <div class="dt">03 · 01 · 2027</div>
+      <div class="dy">Sunday · 11:00 AM</div>
+      <div class="vn">Khazi Palace</div>
+      <div class="ct">Shimoga</div>
+    </div>
+  </div>
+  <div class="venue reveal">
+    <div class="k">Please join us at</div>
+    <h3>Khazi Palace</h3>
+    <p>Shimoga, Karnataka</p>
+    <div class="row">
+      <button class="btn" type="button" data-copy="Khazi Palace, Shimoga, Karnataka"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,34H88a6,6,0,0,0-6,6V82H40a6,6,0,0,0-6,6V216a6,6,0,0,0,6,6H168a6,6,0,0,0,6-6V174h42a6,6,0,0,0,6-6V40A6,6,0,0,0,216,34ZM162,210H46V94H162Zm48-48H174V88a6,6,0,0,0-6-6H94V46H210Z"/></svg>Copy address</button>
+      <a class="btn solid" href="https://maps.google.com/?q=Khazi+Palace+Shimoga" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></svg>Open in Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- Family -->
+<style>
+#family{padding:60px 18px 70px;text-align:center}
+.fam{position:relative;margin-top:24px;padding:36px 26px;background:rgba(255,250,241,.85);border:1px solid rgba(184,137,59,.5);border-radius:6px;box-shadow:0 14px 40px rgba(94,15,31,.1)}
+.fam{padding:56px 30px 56px!important}
+.fam .rc{position:absolute;width:118px;height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(58,8,18,.18))}
+.fam .rc.tl{left:-14px;top:-16px}.fam .rc.br{right:-14px;bottom:-16px;transform:rotate(180deg)}
+.fam .k{font:500 11px/1 var(--caps);letter-spacing:.28em;color:var(--g3);margin-top:22px}
+.fam .k:first-of-type{margin-top:0}
+.fam .v{font:20px/1.45 var(--serif);color:var(--ink);margin-top:8px}
+.fam .v.big{font:400 40px/1.15 var(--script);color:var(--m);margin-top:10px}
+.fam .amp2{font:400 28px/1 var(--script);color:var(--g3);margin:2px 0}
+</style>
+<section id="family" class="tint">
+  <div class="reveal">
+    <p class="eyebrow">With love &amp; duas</p>
+    <h2 class="title">Our Family</h2>
+    <p class="sub">Warmly welcoming you to celebrate with us</p>
+  </div>
+  <div class="fam reveal">
+    <img class="rc tl" src="assets/corner.webp" alt="" loading="lazy" decoding="async"><img class="rc br" src="assets/corner.webp" alt="" loading="lazy" decoding="async">
+    <div class="k">With best compliments from</div>
+    <div class="v big">K Ibrahim Family</div>
+    <div class="amp2">&amp;</div>
+    <div class="v big">Mambra Family</div>
+    <div class="k">With love</div>
+    <div class="v">All relatives &amp; friends</div>
+  </div>
+</section>
+
+
+<!-- RSVP -->
+<style>
+#rsvp{padding:110px 18px 150px;text-align:center;background:url(assets/velvet.webp) center top/cover;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+#rsvp .eyebrow{color:#e9c98b}#rsvp .title{color:#f8e6c0;text-shadow:0 2px 14px rgba(20,2,6,.6)}#rsvp .sub{color:#efd9bc}
+#rsvp .form{box-shadow:0 22px 60px rgba(20,2,6,.55),0 0 0 1px rgba(220,181,106,.7);margin-left:8px;margin-right:8px}
+.form{position:relative;margin:30px 8px 0;background:linear-gradient(180deg,#fffaf1,#f6ead3);border-radius:200px 200px 8px 8px;box-shadow:0 22px 60px rgba(20,2,6,.55),0 0 0 1px rgba(220,181,106,.7);text-align:left}
+.form::after{content:"";position:absolute;inset:10px;border:1px solid rgba(184,137,59,.55);border-radius:190px 190px 4px 4px;pointer-events:none}
+.form .rc{position:absolute;width:104px;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(20,2,6,.35))}
+.form .rc.tl{left:-16px;top:70px}.form .rc.br{right:-16px;bottom:-18px;transform:rotate(180deg)}
+.form form,.thanksMsg{position:relative;z-index:1;padding:58px 30px 34px}
+.fh{text-align:center;margin-bottom:6px}
+.fh .sealbox{width:64px;height:66px;margin:0 auto 8px}.fh .sealbox span{font-size:15px}
+.fh p{margin:0;font:italic 17px/1.4 var(--serif);color:var(--soft)}
+.field{position:relative;margin-top:26px}
+.field input{width:100%;font:19px var(--serif);color:var(--ink);padding:18px 2px 8px;border:0;border-bottom:1px solid rgba(184,137,59,.75);background:transparent;border-radius:0}
+.field input:focus{outline:0;border-bottom-color:var(--m)}
+.field label{position:absolute;left:2px;top:18px;font:600 11px/1 var(--caps);letter-spacing:.2em;color:var(--g3);pointer-events:none;transition:all .25s ease;text-transform:uppercase}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:-2px;font-size:9.5px;color:var(--m2)}
+.lbl{display:block;font:600 11px/1 var(--caps);letter-spacing:.2em;color:var(--g3);margin:28px 0 12px;text-transform:uppercase}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid rgba(184,137,59,.6);border-radius:999px;background:#fffdf8;font:500 16px var(--serif);color:var(--ink);cursor:pointer;transition:all .3s}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts .ic{width:16px;height:16px;color:var(--g)}
+.opts label:has(input:checked){background:linear-gradient(180deg,#7d1c2e,#5e0f1f);border-color:#9b6a2a;color:#f6e3bd;box-shadow:0 8px 18px rgba(94,15,31,.25)}
+.opts label:has(input:checked) .ic{color:#f0cf86}
+.opts label:has(input:focus-visible){outline:2px solid var(--g);outline-offset:3px}
+.guests{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-bottom:10px;border-bottom:1px solid rgba(184,137,59,.75)}
+.guests .lbl{margin:0}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,137,59,.7);background:#fffdf8;color:var(--m);display:grid;place-items:center;cursor:pointer}
+.step output{font:600 20px var(--caps);color:var(--m);min-width:22px;text-align:center}
+.form .send{width:100%;margin-top:30px;min-height:52px}
+.thanksMsg{display:none;text-align:center}
+.thanksMsg .sealbox{width:72px;height:74px;margin:0 auto 10px}.thanksMsg .sealbox span{font-size:17px}
+.thanksMsg h3{font:400 46px/1.1 var(--script);color:var(--m);margin:0}
+.thanksMsg p{color:var(--soft);margin:10px 0 0}
+.form.sent form{display:none}.form.sent .thanksMsg{display:block}
+.err{color:#9b1c2e;font-size:15px;margin:12px 0 0;min-height:1em;text-align:center}
+.assist{margin-top:54px}
+.assist .orn{color:var(--g2);margin:0 auto 14px}
+#rsvp .assist .sub{font-size:16px;margin:0 auto;max-width:300px}
+#rsvp .contacts{margin-top:20px;padding:0 8px}
+#rsvp .contacts a{background:linear-gradient(180deg,rgba(74,10,24,.62),rgba(40,5,13,.55));border-color:rgba(220,181,106,.6);box-shadow:inset 0 1px 0 rgba(255,236,200,.12),0 10px 24px rgba(20,2,6,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s}
+#rsvp .contacts a:active{background:rgba(94,15,31,.8)}
+#rsvp .contacts a b{color:#f8e6c0}
+#rsvp .contacts a small{color:#e2c79c}
+#rsvp .contacts a span{color:#f0cf86}
+</style>
+<section id="rsvp">
+  <div class="reveal">
+    <p class="eyebrow">Kindly respond</p>
+    <h2 class="title">Will You Join Us?</h2>
+    <p class="sub">We'd love to know if you can make it</p>
+  </div>
+  <div class="form reveal" id="rsvpBox">
+    <img class="rc tl" src="assets/corner.webp" alt="" loading="lazy" decoding="async"><img class="rc br" src="assets/corner.webp" alt="" loading="lazy" decoding="async">
+    <form id="rsvpForm" novalidate>
+      <div class="fh"><div class="sealbox"><img src="assets/seal.webp" alt="" loading="lazy" decoding="async"><span>ش ✦ س</span></div><p>Your presence would mean the world to us</p></div>
+      <div class="field"><input type="text" id="rName" name="name" placeholder=" " autocomplete="name"><label for="rName">Your name</label></div>
+      <span class="lbl" id="attLbl">Will you attend?</span>
+      <div class="opts" role="radiogroup" aria-labelledby="attLbl">
+        <label><input type="radio" id="rYes" name="att" value="yes"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg>Joyfully accept</label>
+        <label><input type="radio" id="rNo" name="att" value="no"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg>Regretfully decline</label>
+      </div>
+      <div class="guests" id="guestRow"><span class="lbl">Guests</span><div class="step"><button type="button" id="gMinus" aria-label="Fewer guests"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128Z"/></svg></button><output id="gOut">1</output><button type="button" id="gPlus" aria-label="More guests"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z"/></svg></button></div><input type="hidden" id="rCount" value="1"></div>
+      <div class="field"><input type="tel" id="rPhone" name="phone" placeholder=" " autocomplete="tel"><label for="rPhone">Phone (optional)</label></div>
+      <p class="err" id="rErr" aria-live="polite"></p>
+      <button class="btn solid send" type="submit">Send response</button>
+    </form>
+    <div class="thanksMsg" aria-live="polite"><div class="sealbox"><img src="assets/seal.webp" alt="" loading="lazy" decoding="async"><span>ش ✦ س</span></div><h3>Jazakallah Khair</h3><p id="thanksTxt">Your response has been noted.</p></div>
+  </div>
+  <div class="assist reveal">
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
+    <p class="eyebrow">For any assistance</p>
+    <p class="sub">Call us for directions or any help</p>
+    <div class="contacts">
+      <a href="tel:+919902190707"><b>K U Ashraf<small>Father of the Bride</small></b><span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg>99021 90707</span></a>
+      <a href="tel:+918590196994"><b>Sabith<small>Brother of the Groom</small></b><span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></svg>85901 96994</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Thank you -->
+<style>
+#thanks{padding:0 0 40px;text-align:center}
+.night{position:relative;aspect-ratio:1080/1920;background:url(assets/night.webp) center/cover;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 86%,transparent);margin-top:-40px}
+.night .in{position:absolute;left:6%;right:6%;top:9.5%;color:#f6e3bd}
+.night .sealbox{width:72px!important;height:74px!important;margin-bottom:6px!important}
+.night .title{font-size:46px}
+.night .title{color:#f8e6c0;text-shadow:0 0 22px rgba(255,210,140,.35)}
+.night .sub{color:#efdcc0}
+.night .orn{color:var(--g2)}
+.night .insha{color:#f3d48f;margin-top:8px;font-size:30px;text-shadow:0 0 14px rgba(255,200,120,.35),0 2px 8px rgba(20,10,30,.6)}
+#thanks .rest{padding:0 18px}
+#thanks .sealbox{width:86px;height:88px;margin:0 auto 14px}
+#thanks .sealbox span{font-size:20px}
+.contacts{display:grid;gap:12px;margin:26px auto 0;max-width:400px}
+.contacts a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:0 22px;border-radius:999px;border:1px solid rgba(184,137,59,.6);background:rgba(255,250,241,.8);text-decoration:none;color:var(--ink)}
+.contacts a b{font:500 19px/1.2 var(--serif);color:var(--m);text-align:left}
+.contacts a small{display:block;font:600 9.5px/1.6 var(--caps);letter-spacing:.14em;color:var(--soft);margin-top:3px}
+.contacts a span{display:flex;align-items:center;gap:7px;font:600 14px var(--caps);letter-spacing:.06em;color:var(--m2);white-space:nowrap}
+.tag{font:italic 500 22px var(--serif);color:var(--g3);margin:34px 0 4px}
+.insha{font:400 34px/1.6 var(--ar);color:var(--m);direction:rtl;margin-top:10px}
+.back{margin-top:22px}
+.back .up{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.back i{display:block;width:1px;height:38px;background:linear-gradient(var(--g),transparent);margin:0 auto 10px}
+</style>
+<section id="thanks">
+  <div class="night"><div class="in reveal">
+    <div class="sealbox"><img src="assets/seal.webp" alt="" loading="lazy" decoding="async"><span>ش ✦ س</span></div>
+    <h2 class="title">Jazakallah Khair</h2>
+    <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
+    <p class="sub">Your presence and duas will make our joy complete.</p>
+    <div class="insha">إِنْ شَاءَ ٱللَّٰهُ</div>
+  </div></div>
+  <div class="rest">
+  <div class="reveal">
+    <p class="tag">#ShifaWedsSalith</p>
+    <p class="sub" style="margin:0">With the blessings of both families</p>
+    <button class="linkbtn back" id="topBtn" type="button"><i></i><svg class="ic up" viewBox="0 0 256 256" aria-hidden="true"><path d="M204.24,116.24a6,6,0,0,1-8.48,0L134,54.49V216a6,6,0,0,1-12,0V54.49L60.24,116.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0l72,72A6,6,0,0,1,204.24,116.24Z"/></svg> Back to the beginning</button>
+  </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<style>
+footer{padding:30px 18px 40px;text-align:center;font:italic 16px var(--serif);color:var(--soft)}
+footer a{color:var(--soft);text-decoration:none}
+footer a b{font:500 12px var(--caps);letter-spacing:.22em;color:var(--m);border-bottom:1px solid var(--g);padding-bottom:2px;margin-left:4px;font-style:normal}
+footer .h{color:var(--g);font-style:normal}
+</style>
+<footer>
+  <a href="https://www.fotozin.com/invitations" target="_blank" rel="noopener">Made with <span class="h">♥</span> by <b>Fotozin</b></a>
+</footer>
+
+<!-- Event details sheet -->
+<style>
+#sheet{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(30,4,10,.55)}
+#sheet.on{display:flex;animation:fade .3s ease}
+#sheet .box{width:100%;max-width:480px;background:var(--c);border-radius:22px 22px 0 0;padding:16px 24px 30px;box-shadow:0 -10px 40px rgba(0,0,0,.4);text-align:center;animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px)}}
+#sheet .bar{width:44px;height:4px;border-radius:4px;background:rgba(184,137,59,.6);margin:0 auto 14px}
+#sheet h3{font:400 48px/1.1 var(--script);color:var(--m);margin:6px 0 4px}
+#sheet .when{font:600 13px/1.7 var(--caps);letter-spacing:.14em;color:var(--m2)}
+#sheet .ven{font:500 20px/1.3 var(--serif);color:var(--ink);margin-top:12px}
+#sheet .addr{color:var(--soft);font-size:17px}
+#sheet .note{font-style:italic;color:var(--soft);margin-top:10px;font-size:17px}
+#sheet .x{position:absolute;right:14px;top:12px;width:44px;height:44px;border:0;background:none;color:var(--m);cursor:pointer;display:grid;place-items:center}
+#sheet .x .ic{width:22px;height:22px}
+#sheet .box{position:relative}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:90;background:var(--m);color:#f6e3bd;padding:12px 20px;border-radius:999px;font:500 12px var(--caps);letter-spacing:.15em;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="box">
+    <div class="bar"></div>
+    <button class="x" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button>
+    <svg class="ico" id="shIco" viewBox="0 0 256 256" style="width:44px;height:44px;fill:var(--g)" aria-hidden="true"></svg>
+    <h3 id="shTitle"></h3>
+    <div class="when" id="shWhen"></div>
+    <div class="ven" id="shVen"></div>
+    <div class="addr" id="shAddr"></div>
+    <div class="note" id="shNote"></div>
+    <div class="row">
+      <a class="btn" id="shCal" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-50-58a6,6,0,0,1-6,6H134v18a6,6,0,0,1-12,0V158H104a6,6,0,0,1,0-12h18V128a6,6,0,0,1,12,0v18h18A6,6,0,0,1,158,152Z"/></svg>Calendar</a>
+      <a class="btn solid" id="shMap" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></svg>Open in Maps</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+</div><!-- /app -->
+
+<script>
+{
+/* ---------- Event data: edit here ---------- */
+const EVENTS=[
+  {key:'rose',name:'Rose Day',day:'Thursday',date:'31 December 2026',ymd:'20261231',time:'7:00 PM onwards',venue:'Harsha The Ferns',city:'Shimoga',addr:'Shimoga, Karnataka',map:'Harsha The Ferns Shivamogga',note:'An evening of roses to begin the celebrations.'},
+  {key:'mehendi',name:'Mehendi',day:'Friday',date:'1 January 2027',ymd:'20270101',time:'7:00 PM onwards',venue:'Malnad Shire',city:'Shimoga',addr:'Shimoga, Karnataka',map:'Malnad Shire Shivamogga',note:'Henna, laughter and family.'},
+  {key:'nikah',name:'Nikah',day:'Sunday',date:'3 January 2027',ymd:'20270103',time:'11:00 AM onwards',t:'20270103T053000Z/20270103T093000Z',venue:'Khazi Palace',city:'Shimoga',addr:'Shimoga, Karnataka',map:'Khazi Palace Shimoga',note:'The sacred union, by the grace of Allah.'},
+  {key:'walima',name:'Walima',day:'Wednesday',date:'6 January 2027',ymd:'20270106',time:'Timing to be announced',venue:'Rock View Lounge',city:'Pulikkal, Kerala',addr:'Andiyurkunnu Road, Pulikkal, Kerala',map:'Rock View Lounge Pulikkal',note:'A dinner of gratitude and joy.'}
+];
+const NIKAH_START=new Date('2027-01-03T11:00:00+05:30');
+const ICONS={"rose": "<path d=\"M208.35,132.82A50.92,50.92,0,0,0,195.76,128a50.92,50.92,0,0,0,12.59-4.82,36,36,0,0,0-36-62.36,51.54,51.54,0,0,0-10.47,8.5A51.27,51.27,0,0,0,164,56a36,36,0,0,0-72,0,51.27,51.27,0,0,0,2.12,13.32,51.54,51.54,0,0,0-10.47-8.5,36,36,0,1,0-36,62.36A50.92,50.92,0,0,0,60.24,128a50.92,50.92,0,0,0-12.59,4.82,36,36,0,1,0,36,62.36,51.54,51.54,0,0,0,10.47-8.5A51.27,51.27,0,0,0,92,200a36,36,0,0,0,72,0,51.27,51.27,0,0,0-2.12-13.32,51.54,51.54,0,0,0,10.47,8.5,35.85,35.85,0,0,0,18,4.84,36.24,36.24,0,0,0,9.37-1.25,36,36,0,0,0,8.68-66Zm-32-65.07a28,28,0,0,1,28,48.5c-6.95,4-19.82,6.66-37.44,7.74l-3.16-.17a36,36,0,0,0-14.26-24.68c.49-1,1-1.9,1.44-2.84C160.67,81.59,169.4,71.77,176.35,67.75ZM128,156a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm0-128a28,28,0,0,1,28,28c0,8-4.14,20.5-12,36.3-.58.87-1.15,1.75-1.73,2.65a35.94,35.94,0,0,0-28.52,0c-.58-.9-1.15-1.78-1.73-2.65C104.14,76.5,100,64,100,56A28,28,0,0,1,128,28ZM51.65,116.25a28,28,0,1,1,28-48.5c6.95,4,15.68,13.84,25.42,28.55.47.94,1,1.88,1.44,2.84a36,36,0,0,0-14.26,24.68l-3.16.17C71.47,122.91,58.6,120.26,51.65,116.25Zm28,72a28,28,0,1,1-28-48.5c7-4,19.82-6.66,37.44-7.74l3.16.17a36,36,0,0,0,14.26,24.68c-.49,1-1,1.9-1.44,2.84C95.33,174.41,86.6,184.23,79.65,188.25ZM128,228a28,28,0,0,1-28-28c0-8,4.14-20.5,12-36.3.58-.87,1.15-1.75,1.73-2.65a35.94,35.94,0,0,0,28.52,0c.58.9,1.15,1.78,1.73,2.65,7.87,15.8,12,28.27,12,36.3A28,28,0,0,1,128,228Zm86.6-50a28,28,0,0,1-38.25,10.25c-6.95-4-15.68-13.84-25.42-28.55-.47-.94-1-1.88-1.44-2.84a36,36,0,0,0,14.26-24.68l3.16-.17c17.62,1.08,30.49,3.73,37.44,7.74A28,28,0,0,1,214.6,178Z\"/>", "mehendi": "<path d=\"M188,92a23.9,23.9,0,0,0-16,6.13V60a24,24,0,0,0-40.07-17.8A24,24,0,0,0,84,44V58.13A24,24,0,0,0,44,76v76a84,84,0,0,0,168,0V116A24,24,0,0,0,188,92Zm16,60a76,76,0,0,1-152,0V76a16,16,0,0,1,32,0v44a4,4,0,0,0,8,0V44a16,16,0,0,1,32,0v68a4,4,0,0,0,8,0V60a16,16,0,0,1,32,0v72.18A44.06,44.06,0,0,0,124,176a4,4,0,0,0,8,0,36,36,0,0,1,36-36,4,4,0,0,0,4-4V116a16,16,0,0,1,32,0Z\"/>", "nikah": "<path d=\"M224,132a19.91,19.91,0,0,0-12,4v-8c0-39.63-28.82-58.82-52-74.23-15-10-28-18.66-28-29.77a4,4,0,0,0-8,0c0,11.11-13,19.76-28,29.77C72.82,69.18,44,88.37,44,128v8a20,20,0,0,0-32,16v56a4,4,0,0,0,4,4H80a4,4,0,0,0,4-4V176a12,12,0,0,1,24,0v32a4,4,0,0,0,4,4h32a4,4,0,0,0,4-4V176a12,12,0,0,1,24,0v32a4,4,0,0,0,4,4h64a4,4,0,0,0,4-4V152A20,20,0,0,0,224,132ZM100.41,60.43C112,52.71,122.51,45.71,128,37.14c5.49,8.57,16,15.57,27.59,23.29C177.41,75,202,91.34,203.87,124H52.13C54,91.34,78.59,75,100.41,60.43ZM20,152a12,12,0,0,1,24,0v52H20Zm140,4a20,20,0,0,0-20,20v28H116V176a20,20,0,0,0-40,0v28H52V132H204v72H180V176A20,20,0,0,0,160,156Zm76,48H212V152a12,12,0,0,1,24,0Z\"/>", "walima": "<path d=\"M76,88V40a4,4,0,0,1,8,0V88a4,4,0,0,1-8,0ZM212,40V224a4,4,0,0,1-8,0V172H152a4,4,0,0,1-4-4,264.27,264.27,0,0,1,7.11-55.94c9.47-39.22,27.21-65.41,51.31-75.74A4,4,0,0,1,212,40Zm-8,6.46C162.25,70.33,156.81,145.75,156.1,164H204Zm-88-7.12a4,4,0,0,0-7.9,1.32l8,47.66a36,36,0,0,1-72,0l8-47.66a4,4,0,0,0-7.9-1.32l-8,48A4.89,4.89,0,0,0,36,88a44.06,44.06,0,0,0,40,43.81V224a4,4,0,0,0,8,0V131.81A44.06,44.06,0,0,0,124,88a4.89,4.89,0,0,0,0-.66Z\"/>"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calUrl=(e)=>{const d=e.ymd,n=String(Number(d)+1);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.name+' · Shifa & Salith')+'&dates='+(e.t||d+'/'+(e.ymd==='20261231'?'20270101':n))+'&location='+encodeURIComponent(e.venue+', '+e.addr)+'&details='+encodeURIComponent('#ShifaWedsSalith')};
+const mapUrl=e=>'https://maps.google.com/?q='+encodeURIComponent(e.map);
+
+/* ---------- Events render ---------- */
+$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev ${i%2?'r':''}" data-i="${i}"><div class="txt">
+<svg class="ico" viewBox="0 0 256 256" aria-hidden="true">${ICONS[e.key]}</svg>
+<h3>${esc(e.name)}</h3><div class="when">${esc(e.day)}<br>${esc(e.date)}</div>
+<div class="tm">${esc(e.time)}</div><div class="ven">${esc(e.venue)}, ${esc(e.city)}</div>
+<button class="more" type="button" data-i="${i}">View details ›</button></div></div>`).join('');
+
+/* ---------- Petals ---------- */
+const cv=$('petals'),cx=cv.getContext('2d');let P=[],raf=0;
+const size=()=>{const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
+const COLS=['#8e1b2e','#a5233a','#6e1426','#c9a463','#e2c27a','#b8893b'];
+function burst(n,fromTop){if(reduce)return;for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:fromTop?-20-Math.random()*innerHeight*.6:innerHeight*.35+Math.random()*80,vx:(Math.random()-.5)*(fromTop?.6:5),vy:fromTop?1+Math.random()*1.6:-3-Math.random()*4,r:5+Math.random()*7,a:Math.random()*6.28,va:(Math.random()-.5)*.12,c:COLS[(Math.random()*COLS.length)|0],s:Math.random()*6.28,life:0});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.y<innerHeight+30&&p.life<900);for(const p of P){p.life++;p.vy=Math.min(p.vy+.06,2.2);p.vx*=.985;p.s+=.04;p.x+=p.vx+Math.sin(p.s)*.6;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,.55+.45*Math.sin(p.s*1.3));cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.r);cx.bezierCurveTo(p.r,-p.r*.6,p.r*.8,p.r*.7,0,p.r);cx.bezierCurveTo(-p.r*.8,p.r*.7,-p.r,-p.r*.6,0,-p.r);cx.fill();cx.restore()}raf=P.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight)}
+$('showerBtn').onclick=()=>burst(70,false);
+
+/* ---------- Always start at the gate ---------- */
+try{history.scrollRestoration='manual'}catch(_){}
+scrollTo(0,0);addEventListener('pageshow',()=>{if(!opened)scrollTo(0,0)});
+/* ---------- Loader + gate ---------- */
+const hero=$('hero'),vid=$('gateVid'),gi=$('gateImg');
+const NAMES_AT=3.2; /* seconds into the gate video when the names start rising */
+let opened=false;
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.08,smoothWheel:true,syncTouch:true,syncTouchLerp:.07,touchInertiaMultiplier:30});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);lenis.on('scroll',()=>onScroll&&onScroll());lenis.stop()}
+const goTo=el=>lenis?lenis.scrollTo(el,{duration:1.6}):(el===0?scrollTo({top:0,behavior:'smooth'}):el.scrollIntoView({behavior:'smooth'}));
+function finishOpen(){if(opened)return;opened=true;setTimeout(()=>buildPath(),50);hero.classList.add('names','open');document.body.classList.remove('locked');lenis&&lenis.start();setTimeout(()=>burst(26,true),1800)}
+setTimeout(()=>{if(!opened&&scrollY>40)finishOpen()},400);
+$('tap').onclick=()=>{vid.addEventListener('playing',()=>hero.classList.add('playing'),{once:true});setTimeout(()=>hero.classList.add('playing'),600);const p=vid.play();if(p&&p.catch)p.catch(finishOpen);if(reduce){finishOpen();return}
+  vid.ontimeupdate=()=>{if(vid.currentTime>=NAMES_AT)hero.classList.add('names');if(vid.duration&&vid.currentTime>=vid.duration*.9)finishOpen()};vid.onended=finishOpen;vid.onerror=finishOpen;setTimeout(finishOpen,12000)};
+$('down').onclick=()=>goTo($('invite'));
+$('topBtn').onclick=()=>goTo(0);
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Scratch heart ---------- */
+const sc=$('scr'),sx=sc.getContext('2d'),gold=new Image();gold.src='assets/heartgold.webp';
+let done=false,moves=0,drawing=false,last=null;
+function paintGold(){const r=sc.getBoundingClientRect(),d=devicePixelRatio||1;sc.width=r.width*d;sc.height=r.height*d;sx.setTransform(d,0,0,d,0,0);sx.globalCompositeOperation='source-over';sx.drawImage(gold,0,0,r.width,r.height);
+  sx.fillStyle='rgba(90,55,15,.55)';sx.font='600 '+Math.round(r.width*.05)+'px Cinzel, serif';sx.textAlign='center';sx.letterSpacing='4px';sx.fillText('SCRATCH',r.width/2,r.height*.44);sx.fillText('TO REVEAL',r.width/2,r.height*.53)}
+gold.onload=()=>document.fonts.ready.then(paintGold);
+function pt(e){const r=sc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function scratchAt(p){sx.globalCompositeOperation='destination-out';sx.lineCap='round';sx.lineWidth=40;sx.beginPath();sx.moveTo((last||p).x,(last||p).y);sx.lineTo(p.x,p.y);sx.stroke();last=p;if(++moves%8===0)check()}
+function check(){const w=sc.width,h=sc.height,img=sx.getImageData(0,0,w,h).data;let t=0,c=0;for(let y=Math.floor(h*.2);y<h*.8;y+=6)for(let x=Math.floor(w*.15);x<w*.85;x+=6){t++;if(img[(y*w+x)*4+3]<40)c++}if(c/t>.45)revealDate()}
+sc.addEventListener('pointerdown',e=>{if(done)return;drawing=true;last=null;sc.setPointerCapture(e.pointerId);scratchAt(pt(e))});
+sc.addEventListener('pointermove',e=>{if(drawing&&!done)scratchAt(pt(e))});
+['pointerup','pointercancel'].forEach(t=>sc.addEventListener(t,()=>{drawing=false;last=null}));
+function revealDate(){if(done)return;done=true;sc.classList.add('done');$('scratch').classList.add('revealed');$('scrTitle').textContent='Save the Date';burst(60,false)}
+$('revealBtn').onclick=revealDate;
+$('calBtn').href=calUrl(EVENTS[2]);
+
+/* ---------- Countdown ---------- */
+const pad=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.floor((NIKAH_START-Date.now())/1000);if(s<=0){$('tiles').hidden=true;$('cdnote').hidden=false;return}
+  $('cd-d').textContent=pad(Math.floor(s/86400));$('cd-h').textContent=pad(Math.floor(s%86400/3600));$('cd-m').textContent=pad(Math.floor(s%3600/60));$('cd-s').textContent=pad(s%60)}
+tick();setInterval(tick,1000);
+
+/* ---------- Heart path ---------- */
+const pw=$('path'),base=$('pBase'),lit=$('pLit'),heart=$('pHeart');let len=0,nodes=[];
+function buildPath(){const W=pw.clientWidth,H=pw.clientHeight,top=pw.getBoundingClientRect().top+scrollY;
+  pw.querySelectorAll('.node').forEach(n=>n.remove());nodes=[];
+  const pts=[{x:W/2,y:0}];
+  pw.querySelectorAll('.ev').forEach((ev,i)=>{const h=ev.querySelector('.when').getBoundingClientRect(),y=h.top+scrollY-top+6,x=i%2?W*.15:W*.85;pts.push({x,y});
+    const n=document.createElement('div');n.className='node';n.style.left=x+'px';n.style.top=y+'px';pw.appendChild(n);nodes.push({el:n,y,ev,hit:false})});
+  pts.push({x:W/2,y:H});
+  /* one smooth flowing curve through every node, vertical at each node like a hanging string */
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(b.y-a.y)*.5;d+=` C${a.x} ${a.y+m} ${b.x} ${b.y-m} ${b.x} ${b.y}`}
+  base.setAttribute('d',d);lit.setAttribute('d',d);len=lit.getTotalLength();lit.style.strokeDasharray=len;onScroll()}
+function onScroll(){if(!len)return;const r=pw.getBoundingClientRect(),vh=innerHeight;let p=(vh*.55-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+  const L=p*len,pt=lit.getPointAtLength(L),a=lit.getPointAtLength(Math.max(0,L-2)),b=lit.getPointAtLength(Math.min(len,L+2));lit.style.strokeDashoffset=len-L;
+  let rot=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI-90;rot=Math.max(-38,Math.min(38,rot));heart.style.translate=`${pt.x}px ${pt.y}px`;heart.style.rotate=`${rot}deg`;
+  nodes.forEach(n=>{const on=pt.y>=n.y-6;n.el.classList.toggle('lit',on);if(pt.y>=n.y-170)n.ev.classList.add('on');if(on&&!n.hit){n.hit=true;heart.classList.remove('beat');void heart.offsetWidth;heart.classList.add('beat')}if(!on)n.hit=false})}
+addEventListener('scroll',onScroll,{passive:true});
+/* rebuild whenever anything inside the path can move: card sizes, late web fonts, images, and just before it scrolls into view */
+let rb=0;const rebuild=()=>{cancelAnimationFrame(rb);rb=requestAnimationFrame(buildPath)};
+const ro=new ResizeObserver(rebuild);ro.observe(pw);pw.querySelectorAll('.ev').forEach(ev=>ro.observe(ev));
+document.fonts.ready.then(rebuild);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',rebuild);
+addEventListener('load',rebuild);addEventListener('resize',rebuild);
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&buildPath()),{rootMargin:'300px 0px'}).observe(pw);
+
+/* ---------- Details sheet ---------- */
+const sh=$('sheet');
+document.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const ev=EVENTS[+b.dataset.i];
+  $('shIco').innerHTML=ICONS[ev.key];$('shTitle').textContent=ev.name;$('shWhen').textContent=ev.day+' · '+ev.date+' · '+ev.time;$('shVen').textContent=ev.venue;$('shAddr').textContent=ev.addr;$('shNote').textContent=ev.note;$('shCal').href=calUrl(ev);$('shMap').href=mapUrl(ev);sh.classList.add('on');sh.querySelector('.x').focus()});
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.x'))sh.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')sh.classList.remove('on')});
+
+/* ---------- Copy + toast ---------- */
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Address copied')}catch(_){toast(b.dataset.copy)}});
+
+/* ---------- RSVP ---------- */
+let gN=1;const gSet=n=>{gN=Math.max(1,Math.min(15,n));$('gOut').textContent=gN;$('rCount').value=gN};
+$('gMinus').onclick=()=>gSet(gN-1);$('gPlus').onclick=()=>gSet(gN+1);
+$('rNo').addEventListener('change',()=>$('guestRow').style.opacity=.35);$('rYes').addEventListener('change',()=>$('guestRow').style.opacity=1);
+$('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const n=$('rName').value.trim(),yes=$('rYes').checked,no=$('rNo').checked;
+  if(!n){$('rErr').textContent='Please enter your name.';return}if(!yes&&!no){$('rErr').textContent='Please choose whether you will attend.';return}
+  $('rErr').textContent='';$('thanksTxt').textContent=yes?`Thank you, ${n}. We look forward to celebrating with you, in sha Allah.`:`Thank you, ${n}. You will be missed, and we are grateful for your duas.`;
+  $('rsvpBox').classList.add('sent');if(yes)burst(40,false);e.target.reset();gSet(1)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
