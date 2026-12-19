@@ -128,7 +128,9 @@ section,footer{position:relative;z-index:1}
 .sealbox{position:relative;width:96px;height:98px;margin:22px auto 16px}
 .sealbox img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(58,8,18,.35))}
 .sealbox span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font:700 22px/1 'Aref Ruqaa',serif;color:#f3d48f;direction:rtl;text-shadow:0 1px 1px #3a0812;padding-bottom:2px}
-.monogram{display:block;width:min(92px,26vw);height:auto;margin:14px auto 12px}
+.stamp-seal{position:relative;width:min(124px,34vw);aspect-ratio:1;margin:16px auto 14px}
+.stamp-seal .wax{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(58,8,18,.28))}
+.stamp-seal .mono{position:absolute;left:50%;top:50%;width:41%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1.5px rgba(32,4,8,.6));pointer-events:none}
 .place{margin-top:26px;font:600 13px/1 var(--caps);letter-spacing:.24em;color:var(--m)}
 .await{font:italic 18px var(--serif);color:var(--soft);margin-top:12px}
 .await b{color:var(--m2);font-style:normal}
@@ -144,7 +146,10 @@ section,footer{position:relative;z-index:1}
       <p class="lead">we joyfully invite you to the Wedding of</p>
       <h2 class="pname">Shifa</h2>
       <p class="parent">Daughter of<br>K U Ashraf &amp; Shamshad</p>
-      <img class="monogram" src="assets/monogram.webp" width="600" height="712" alt="Shifa and Salith monogram" loading="lazy" decoding="async">
+      <div class="stamp-seal">
+        <img class="wax" src="assets/wax-seal.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+        <img class="mono" src="assets/monogram-gold.webp" width="320" height="380" alt="Shifa and Salith monogram" loading="lazy" decoding="async">
+      </div>
       <h2 class="pname">Salith</h2>
       <p class="parent">Son of<br>Ashraf &amp; Suleika</p>
       <svg class="orn" viewBox="0 0 150 18" aria-hidden="true"><path d="M0 9H58M92 9H150" stroke="currentColor" stroke-width=".8"/><path d="M75 2l4 7-4 7-4-7z" fill="currentColor"/><circle cx="64" cy="9" r="2" fill="currentColor"/><circle cx="86" cy="9" r="2" fill="currentColor"/></svg>
